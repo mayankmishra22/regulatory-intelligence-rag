@@ -33,8 +33,9 @@ def evaluate(client: httpx.Client, top_k: int) -> dict:
     rows = [json.loads(line) for line in (ROOT / "datasets/questions.jsonl").read_text().splitlines()]
     docs = client.get("/v1/documents")
     docs.raise_for_status()
-    ready = {doc["title"]: doc for doc in docs.json() if doc["status"] == "ready"}
-    needed = {ref.rsplit(":", 1)[0][:-4] for row in rows for ref in row["expected_sources"]}
+    ready = {doc["filename"]: doc for doc in docs.json() if doc["status"] == "ready"}
+    filenames = {doc["id"]: doc["filename"] for doc in docs.json()}
+    needed = {ref.rsplit(":", 1)[0] for row in rows for ref in row["expected_sources"]}
     if not needed.issubset(ready):
         raise RuntimeError(f"Synthetic documents not ready: {sorted(needed - set(ready))}")
     results = []
@@ -44,7 +45,7 @@ def evaluate(client: httpx.Client, top_k: int) -> dict:
         response.raise_for_status()
         latency = (time.perf_counter() - started) * 1000
         passages = response.json()["passages"]
-        predicted = [f"{p['document_title']}.pdf:{p['page_number']}" for p in passages]
+        predicted = [f"{filenames.get(p['document_id'], 'unknown')}:{p['page_number']}" for p in passages]
         expected = set(row["expected_sources"])
         results.append({
             "id": row["id"], "question": row["question"], "expected": sorted(expected),

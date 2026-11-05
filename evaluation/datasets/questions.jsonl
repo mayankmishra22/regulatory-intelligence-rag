@@ -18,3 +18,33 @@
 {"id":"Q18","question":"For how long must quarterly reports be archived?","expected_sources":["synthetic-reporting-2025.pdf:2"]}
 {"id":"Q19","question":"Which documents impose five-year retention periods?","expected_sources":["synthetic-complaints-2025.pdf:2","synthetic-reporting-2025.pdf:2"]}
 {"id":"Q20","question":"Which requirements apply to a compliance officer?","expected_sources":["synthetic-complaints-2025.pdf:2","synthetic-reporting-2025.pdf:2"]}
+{"id": "Q21", "question": "How frequently must registered intermediaries undergo a compliance audit?", "expected_sources": ["synthetic-audit-2025.pdf:1"]}
+{"id": "Q22", "question": "Who is eligible to act as a compliance auditor?", "expected_sources": ["synthetic-audit-2025.pdf:1"]}
+{"id": "Q23", "question": "Which areas are included within the audit scope?", "expected_sources": ["synthetic-audit-2025.pdf:1"]}
+{"id": "Q24", "question": "When does the audit plan need approval?", "expected_sources": ["synthetic-audit-2025.pdf:1"]}
+{"id": "Q25", "question": "How fast must critical audit findings reach the board?", "expected_sources": ["synthetic-audit-2025.pdf:2"]}
+{"id": "Q26", "question": "What deadline applies to remediation plans following audit findings?", "expected_sources": ["synthetic-audit-2025.pdf:2"]}
+{"id": "Q27", "question": "How long must audit remediation evidence be preserved?", "expected_sources": ["synthetic-audit-2025.pdf:2"]}
+{"id": "Q28", "question": "Who validates closure of critical audit findings?", "expected_sources": ["synthetic-audit-2025.pdf:2"]}
+{"id": "Q29", "question": "Which policy requires a retention schedule for personal data?", "expected_sources": ["synthetic-data-2025.pdf:1"]}
+{"id": "Q30", "question": "What constitutes permissible personal data collection?", "expected_sources": ["synthetic-data-2025.pdf:1"]}
+{"id": "Q31", "question": "How must the purpose of personal data processing be communicated?", "expected_sources": ["synthetic-data-2025.pdf:1"]}
+{"id": "Q32", "question": "Under what conditions may data be shared with third parties?", "expected_sources": ["synthetic-data-2025.pdf:1"]}
+{"id": "Q33", "question": "Which principle governs access to investor records?", "expected_sources": ["synthetic-data-2025.pdf:2"]}
+{"id": "Q34", "question": "How frequently must privileged access be reviewed?", "expected_sources": ["synthetic-data-2025.pdf:2"]}
+{"id": "Q35", "question": "How long are privileged user access review records retained?", "expected_sources": ["synthetic-data-2025.pdf:2"]}
+{"id": "Q36", "question": "When should suspected personal data exposure be escalated?", "expected_sources": ["synthetic-data-2025.pdf:2"]}
+{"id": "Q37", "question": "What follow-up documentation is required after a data incident?", "expected_sources": ["synthetic-data-2025.pdf:2"]}
+{"id": "Q38", "question": "Compare the complaint retention period with the remediation evidence retention period.", "expected_sources": ["synthetic-complaints-2025.pdf:2", "synthetic-audit-2025.pdf:2"]}
+{"id": "Q39", "question": "Compare the timing for incident reporting and data exposure escalation.", "expected_sources": ["synthetic-reporting-2025.pdf:2", "synthetic-data-2025.pdf:2"]}
+{"id": "Q40", "question": "Which documents mention an audit or verification trail?", "expected_sources": ["synthetic-kyc-2025.pdf:1", "synthetic-audit-2025.pdf:1"]}
+{"id": "Q41", "question": "What is the notice reference for complaint acknowledgement rules?", "expected_sources": ["synthetic-complaints-2025.pdf:1"]}
+{"id": "Q42", "question": "What is the circular number covering quarterly reports?", "expected_sources": ["synthetic-reporting-2025.pdf:1"]}
+{"id": "Q43", "question": "How many working days are allowed to acknowledge a complaint?", "expected_sources": ["synthetic-complaints-2025.pdf:1"]}
+{"id": "Q44", "question": "When do unresolved complaints need compliance officer escalation?", "expected_sources": ["synthetic-complaints-2025.pdf:2"]}
+{"id": "Q45", "question": "Which account category needs yearly KYC re-verification?", "expected_sources": ["synthetic-kyc-2025.pdf:2"]}
+{"id": "Q46", "question": "What is the required timeframe for filing a quarterly compliance report?", "expected_sources": ["synthetic-reporting-2025.pdf:1"]}
+{"id": "Q47", "question": "Who is accountable for signing off on quarterly compliance reporting?", "expected_sources": ["synthetic-reporting-2025.pdf:2"]}
+{"id": "Q48", "question": "What controls apply before sharing data with a third party?", "expected_sources": ["synthetic-data-2025.pdf:1"]}
+{"id": "Q49", "question": "Name the governance bodies involved in critical audit findings.", "expected_sources": ["synthetic-audit-2025.pdf:2"]}
+{"id": "Q50", "question": "Which sections require two- and five-year records retention?", "expected_sources": ["synthetic-data-2025.pdf:2", "synthetic-complaints-2025.pdf:2", "synthetic-reporting-2025.pdf:2"]}

@@ -37,6 +37,37 @@ SYNTHETIC = {
             "3. Data minimization", "Only information necessary for verification may be retained.",
         ],
     ],
+    "synthetic-audit-2025.pdf": [
+        [
+            "Synthetic Assurance Standard RC/AUDIT/2025/04", "Issued: 11 April 2025",
+            "1. Independent annual audit", "Registered intermediaries shall arrange an annual compliance audit.",
+            "The auditor must be independent of the business unit under review.",
+            "Audit scope shall include complaint handling, controls and record retention.",
+            "The audit plan must be approved before fieldwork starts.",
+        ],
+        [
+            "2. Audit findings", "Critical audit findings must be presented to the board within seven days.",
+            "A documented remediation plan is due within twenty working days of an audit finding.",
+            "Remediation evidence must be preserved for six years.",
+            "3. Follow-up", "The audit committee must validate closure of critical findings.",
+        ],
+    ],
+    "synthetic-data-2025.pdf": [
+        [
+            "Synthetic Data Handling Policy RC/DATA/2025/05", "Issued: 25 April 2025",
+            "1. Collection and lawful purpose", "Collect only the data needed for a documented processing purpose.",
+            "The processing purpose must be clearly explained to investors.",
+            "A retention schedule shall be maintained for each type of personal data.",
+            "Third-party sharing requires a documented business purpose and approval.",
+        ],
+        [
+            "2. Security and access", "Access to investor records must follow least privilege principles.",
+            "A review of privileged user access shall occur every ninety days.",
+            "Records of access reviews shall be held for two years.",
+            "3. Incident response", "Suspected personal data exposure must be escalated immediately to security.",
+            "The incident owner must document remediation and a post-incident review.",
+        ],
+    ],
     "synthetic-reporting-2025.pdf": [
         [
             "Synthetic Reporting Circular RC/REPORTS/2025/03", "Issued: 3 March 2025",

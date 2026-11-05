@@ -16,7 +16,7 @@ Financial circulars and compliance guidance can be long, overlapping, versioned 
 - Local Ollama Qwen3 answer generation with structured source identifiers, backend citation validation and abstention for missing or uncited evidence.
 - Conversations, persisted questions/answers, source passage snapshots and per-query token/latency metrics when supplied by Ollama.
 - Responsive React document library, processing state, chat, citation expansion and original-PDF links.
-- Pytest unit tests, an opt-in real-PostgreSQL integration test and an executable 20-question synthetic retrieval benchmark.
+- Pytest unit tests, an opt-in real-PostgreSQL integration test and an executable 50-question synthetic retrieval benchmark.
 
 **Limitations:** digitally generated text PDFs only (no OCR), single trusted local user, no user authentication, no cross-encoder reranker, no automatic regulatory supersession determination, no provider other than Ollama implemented, non-streaming chat, no remote deployment. The lexical reranker is *not* claimed to be a neural reranker. A citation ID being valid is not proof that every generated claim is supported; human faithfulness evaluation remains necessary.
 
@@ -54,7 +54,7 @@ No credit card, GCP project, Vertex AI key or paid embedding API is required. Th
 
 ```bash
 # Install/run Ollama on Mac, then download both local models:
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct
 ollama pull nomic-embed-text
 ollama list
 
@@ -94,11 +94,12 @@ Document ingest is asynchronous. Wait for `ready` before asking. Pages in citati
 python -m pip install 'reportlab>=4,<5' httpx
 python evaluation/fixtures/build_synthetic_pdfs.py
 python evaluation/run.py --load
-# Wait until the three files are ready at /v1/documents
+# Wait until the five files are ready at /v1/documents
 python evaluation/run.py --top-k 6
+python evaluation/collect_answers.py # actual LLM responses and token/latency log
 ```
 
-The dataset contains **20 synthetic questions** with expected document/page targets. The script saves actual retrieval Precision@K, Recall@K, MRR and latency to an ignored JSON file. It aborts if documents are not ready and does not invent results. Answer relevance, faithfulness and citation correctness require explicit independent human annotations; see [docs/evaluation.md](docs/evaluation.md). Model inference is locally billed at **₹0**, not guaranteed free of time/power costs.
+The dataset contains **50 synthetic questions** with expected document/page targets. The script saves actual retrieval Precision@K, Recall@K, MRR and latency to an ignored JSON file. It aborts if documents are not ready and does not invent results. Answer relevance, faithfulness and citation correctness require explicit independent human annotations; see [docs/evaluation.md](docs/evaluation.md). Model inference is locally billed at **₹0**, not guaranteed free of time/power costs.
 
 ## Tests and quality
 

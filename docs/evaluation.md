@@ -2,9 +2,10 @@
 
 ## What is actually prepared
 
-- `evaluation/datasets/questions.jsonl`: **20 synthetic questions** across three synthetic regulatory-style documents, each with expected `document_filename:physical_page` labels.
-- `evaluation/fixtures/build_synthetic_pdfs.py`: reproducibly generates the three PDFs from source code. These PDFs contain **fictional** deadlines/requirements and are **not** real regulations.
+- `evaluation/datasets/questions.jsonl`: **50 synthetic questions** across five synthetic regulatory-style documents, each with expected `document_filename:physical_page` labels.
+- `evaluation/fixtures/build_synthetic_pdfs.py`: reproducibly generates the five PDFs from source code. These PDFs contain **fictional** deadlines/requirements and are **not** real regulations.
 - `evaluation/run.py`: uploads fixtures on demand, queries the live `/v1/search` endpoint and records per-question retrieval ranks and measured latency. It **does not** invent results when services are unavailable.
+- `evaluation/collect_answers.py`: records actual answers, cited passages, token counts and latency and creates a human-review queue.
 - `evaluation/score_manual.py`: aggregates human-annotated answer relevance, faithfulness and citation correctness. No automatic LLM judge masquerades as ground truth.
 
 ## Reproduce
@@ -13,8 +14,9 @@
 python -m pip install reportlab httpx
 python evaluation/fixtures/build_synthetic_pdfs.py
 python evaluation/run.py --load --base-url http://localhost:8000
-# Confirm 3 documents are ready: GET /v1/documents
+# Confirm 5 documents are ready: GET /v1/documents
 python evaluation/run.py --top-k 6 --base-url http://localhost:8000
+python evaluation/collect_answers.py --base-url http://localhost:8000
 ```
 
 This writes **actual** results to ignored `evaluation/reports/retrieval-actual.json`. Run with the exact model names, document hashes, chunk sizes, database revision, CPU/GPU details, question set and local time to compare experiments fairly. Test cold and warm latencies separately; the default script reports observed wall time (including local query embedding) under its actual conditions.
@@ -28,7 +30,7 @@ For each question, relevance is defined at document + physical PDF page level ra
 - **MRR** = mean reciprocal rank of the first relevant item (0 if none).
 - **Latency** = client-observed milliseconds for `/v1/search`, including Ollama embedding.
 
-The initial 20 questions only cover factual/lookup and multi-source cases and do **not** adequately validate unanswerable queries, adversarial injection, multilingual extraction or changing regulations. Expand dataset to at least 50 manually reviewed questions before advertising portfolio-level quality.
+The initial 50 questions only cover factual/lookup and multi-source cases and do **not** adequately validate unanswerable queries, adversarial injection, multilingual extraction or changing regulations. Expand dataset to at least 50 manually reviewed questions before advertising portfolio-level quality.
 
 ## Answer-level evaluation (manual independent review)
 
@@ -42,7 +44,7 @@ Use JSONL with IDs and the three integer fields, one line per evaluated answer. 
 
 ## Tokens and cost
 
-`query_runs` stores provider-reported input and output tokens when Ollama supplies usage counts. Missing usage values remain `null`. The local-only provider incurs **₹0 third-party LLM/API fees**. Electricity, hardware and time are excluded; no speculative currency conversion is used. The benchmark does not yet aggregate output token usage or estimate electricity costs.
+`query_runs` stores provider-reported input and output tokens when Ollama supplies usage counts. Missing usage values remain `null`. The local-only provider incurs **₹0 third-party LLM/API fees**. Electricity, hardware and time are excluded; no speculative currency conversion is used. The answer collection script aggregates provider-reported token counts and per-answer latency. It does not estimate electricity costs.
 
 ## Proposed benchmark extensions
 

@@ -10,7 +10,7 @@
 
 ```bash
 cp .env.example .env
-ollama pull qwen3:4b
+ollama pull qwen3:4b-instruct
 ollama pull nomic-embed-text
 ollama list
 ollama serve   # only if not already running as a Mac service

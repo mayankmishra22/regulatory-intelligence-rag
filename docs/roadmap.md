@@ -12,7 +12,7 @@ Status is based on **source implementation**, not an assertion of passing integr
 | 5. Retrieval | Vector + FTS + RRF + lexical rerank implemented | Measure retrieval quality and latency |
 | 6. Generation | JSON source IDs, abstention, citations implemented | Model-backed faithfulness and injection testing |
 | 7. Frontend | React UI, upload, history, evidence expansion implemented | TypeScript build + screenshot/demo |
-| 8. Evaluation | 20-question synthetic dataset, evaluation harness and manual scorer implemented | Run benchmark and expand to >=50 questions |
+| 8. Evaluation | 50-question synthetic dataset, evaluation harness and manual scorer implemented | Run benchmark and expand to >=50 questions |
 | 9. Quality | Unit/integration tests and manual CI created | Execute full suite and fix any environment-specific issues |
 | 10. Deployment | Compose local stack created | Full Mac verification; **no paid cloud deployment** |
 | 11. Documentation | Architecture/API/security/development/evaluation docs written | Replace unknown results with measured values and add screenshots |

@@ -19,7 +19,7 @@ erDiagram
 | Table | Principal columns and constraints |
 | --- | --- |
 | collections | UUID primary key, unique name, created timestamp |
-| documents | UUID, collection FK, sanitized display filename, title, SHA-256, UUID storage key, byte size, page count, status, optional issuer/reference, timestamp; unique(collection, SHA-256) |
+| documents | UUID, collection FK, sanitized display filename, title, SHA-256, UUID storage key, byte size, page count, status, optional issuer/reference/publication date, timestamp; unique(collection, SHA-256) |
 | document_pages | UUID, document FK, physical 1-indexed page number, normalized text; unique(document,page) |
 | chunks | UUID, document FK, page, ordinal, heading, text, chunker version; unique(document,ordinal); GIN full-text expression index |
 | chunk_embeddings | UUID, chunk FK, embedding model name, `vector(768)`; unique(chunk,model) |
@@ -34,7 +34,7 @@ erDiagram
 - Source citations come from persisted chunks and the user's original PDF file, **not** from free-form LLM page-number output.
 - A physical PDF page may have a different printed page number. OCR and printed-page label detection are not implemented.
 - The first schema pins vector dimensions to 768. Model name identifies embeddings; dimension and preprocessing version should eventually be normalized to an explicit profile table before expanding to multiple embedding families.
-- Document effective dates and supersession relationships are **not yet automatically extracted**. The optional issuer and reference fields are currently unused; conflicting regulations must be reviewed by humans.
+- Document effective dates and supersession relationships are **not yet automatically extracted**. The optional issuer, reference and publication date fields are currently unused; conflicting regulations must be reviewed by humans.
 - Initial Alembic migration snapshots ORM tables with `create_all`; subsequent schema modifications must be explicit revision scripts.
 - Full-text search uses English stemming. No multilingual language detection is implemented.
 - Document deletion relies on referential `ON DELETE` behavior and ORM cascades; indexed content is removed while saved citation snapshots persist.

@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel, Field
 
@@ -24,6 +24,9 @@ class DocumentOut(BaseModel):
     size_bytes: int
     page_count: int | None
     status: str
+    issuer: str | None
+    reference_number: str | None
+    publication_date: date | None
     error: str | None
     created_at: datetime
 

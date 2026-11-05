@@ -8,7 +8,7 @@ User requirement is strict ₹0 in third-party/cloud billing. Vertex AI, Cloud R
 
 ## Decision
 
-- Ollama runs on the Mac with `qwen3:4b` for generation and `nomic-embed-text` for 768-dimensional embeddings.
+- Ollama runs on the Mac with `qwen3:4b-instruct` for generation and `nomic-embed-text` for 768-dimensional embeddings.
 - Local PostgreSQL 16 with pgvector holds relational and embedding data.
 - PDFs live in a local Docker volume, with a separate local worker handling asynchronous jobs.
 - React is served locally through nginx. No paid cloud service is provisioned.

@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://rag:local_development_only@localhost:5432/rag"
     storage_dir: Path = Path("./data/documents")
     ollama_base_url: str = "http://localhost:11434"
-    llm_model: str = "qwen3:4b"
+    llm_model: str = "qwen3:4b-instruct"
     embedding_model: str = "nomic-embed-text"
     embedding_dimensions: int = Field(default=768, ge=1)
     chunk_words: int = Field(default=450, ge=50)

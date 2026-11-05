@@ -9,6 +9,7 @@ from app.core.errors import DocumentError, ModelUnavailable
 from app.db.models import Chunk, ChunkEmbedding, Document, DocumentPage, ProcessingJob
 from app.db.session import SessionLocal
 from app.ingestion.chunking import split_pages
+from app.ingestion.metadata import extract_metadata
 from app.ingestion.pdf import extract_pdf
 from app.providers.factory import create_provider
 
@@ -57,6 +58,7 @@ def process_job(job_id, provider=None, settings: Settings | None = None) -> None
     try:
         pdf_path = settings.storage_dir / storage_key
         pages = extract_pdf(pdf_path.read_bytes(), settings.max_pdf_pages)
+        metadata = extract_metadata(pages)
         chunks = split_pages(pages, settings.chunk_words, settings.chunk_overlap_words)
         if not chunks:
             raise DocumentError("PDF does not contain indexable text")
@@ -80,6 +82,10 @@ def process_job(job_id, provider=None, settings: Settings | None = None) -> None
                 db.flush()
                 db.add(ChunkEmbedding(chunk_id=row.id, model=settings.embedding_model, embedding=vector))
             document.page_count = len(pages)
+            document.title = metadata.title or document.title
+            document.issuer = metadata.issuer
+            document.reference_number = metadata.reference_number
+            document.publication_date = metadata.publication_date
             document.status = "ready"
             document.error = None
             job.status = "completed"
