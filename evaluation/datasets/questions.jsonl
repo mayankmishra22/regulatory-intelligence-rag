@@ -1,0 +1,20 @@
+{"id":"Q01","question":"How quickly must investor complaints be acknowledged?","expected_sources":["synthetic-complaints-2025.pdf:1"]}
+{"id":"Q02","question":"Which identifier goes in a complaint acknowledgement?","expected_sources":["synthetic-complaints-2025.pdf:1"]}
+{"id":"Q03","question":"What is the deadline to resolve a complaint?","expected_sources":["synthetic-complaints-2025.pdf:2"]}
+{"id":"Q04","question":"Who receives an overdue unresolved complaint?","expected_sources":["synthetic-complaints-2025.pdf:2"]}
+{"id":"Q05","question":"How long are complaint records kept?","expected_sources":["synthetic-complaints-2025.pdf:2"]}
+{"id":"Q06","question":"Which identity documents are required for onboarding?","expected_sources":["synthetic-kyc-2025.pdf:1"]}
+{"id":"Q07","question":"When is digital identity verification allowed?","expected_sources":["synthetic-kyc-2025.pdf:1"]}
+{"id":"Q08","question":"What details must a digital verification audit trail include?","expected_sources":["synthetic-kyc-2025.pdf:1"]}
+{"id":"Q09","question":"How often should high-risk accounts undergo KYC review?","expected_sources":["synthetic-kyc-2025.pdf:2"]}
+{"id":"Q10","question":"What is the KYC review period for standard-risk accounts?","expected_sources":["synthetic-kyc-2025.pdf:2"]}
+{"id":"Q11","question":"How should missing KYC proof be handled?","expected_sources":["synthetic-kyc-2025.pdf:2"]}
+{"id":"Q12","question":"What information can be retained under data minimization rules?","expected_sources":["synthetic-kyc-2025.pdf:2"]}
+{"id":"Q13","question":"When are quarterly compliance reports due?","expected_sources":["synthetic-reporting-2025.pdf:1"]}
+{"id":"Q14","question":"What complaint metric must appear in quarterly reports?","expected_sources":["synthetic-reporting-2025.pdf:1"]}
+{"id":"Q15","question":"How quickly must material security incidents be reported?","expected_sources":["synthetic-reporting-2025.pdf:2"]}
+{"id":"Q16","question":"Which incident details must be reported?","expected_sources":["synthetic-reporting-2025.pdf:2"]}
+{"id":"Q17","question":"Who approves each quarterly report?","expected_sources":["synthetic-reporting-2025.pdf:2"]}
+{"id":"Q18","question":"For how long must quarterly reports be archived?","expected_sources":["synthetic-reporting-2025.pdf:2"]}
+{"id":"Q19","question":"Which documents impose five-year retention periods?","expected_sources":["synthetic-complaints-2025.pdf:2","synthetic-reporting-2025.pdf:2"]}
+{"id":"Q20","question":"Which requirements apply to a compliance officer?","expected_sources":["synthetic-complaints-2025.pdf:2","synthetic-reporting-2025.pdf:2"]}

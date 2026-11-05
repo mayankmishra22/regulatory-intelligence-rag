@@ -1,0 +1,17 @@
+{
+  "info": {
+    "name": "Regulatory Intelligence — Local API",
+    "_postman_id": "e5f83466-547f-4537-846c-32bdcae56a8d",
+    "description": "Local-only API; replace example IDs from responses.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8000" }, { "key": "conversationId", "value": "<UUID>" }],
+  "item": [
+    { "name": "Liveness", "request": { "method": "GET", "url": "{{baseUrl}}/healthz" } },
+    { "name": "Readiness", "request": { "method": "GET", "url": "{{baseUrl}}/readyz" } },
+    { "name": "List documents", "request": { "method": "GET", "url": "{{baseUrl}}/v1/documents" } },
+    { "name": "Create conversation", "request": { "method": "POST", "url": "{{baseUrl}}/v1/conversations", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" } } },
+    { "name": "Ask question", "request": { "method": "POST", "url": "{{baseUrl}}/v1/conversations/{{conversationId}}/messages", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"question\":\"What are the compliance obligations?\"}" } } },
+    { "name": "Search passages", "request": { "method": "POST", "url": "{{baseUrl}}/v1/search", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"question\":\"What are the compliance obligations?\",\"top_k\":6}" } } }
+  ]
+}
